@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import DestinationCard from './DestinationCard';
+import Testimonials from './Testimonials';
+
 import sampleImage from '../assets/Dubai.png';
 import sampleImage2 from '../assets/maldives.png';
 import sampleImage3 from '../assets/europe.png';
@@ -64,6 +66,11 @@ function Home() {
           </motion.div>
         ))}
       </motion.div>
+
+
+
+      {/* Testimonials Section */}
+      <Testimonials />
     </motion.div>
   );
 }

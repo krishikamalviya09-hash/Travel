@@ -29,7 +29,7 @@ function Destination() {
       initial={{ y: 50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1 }}
-      className="container mx-auto px-6 py-10 bg-gradient-to-b from-gray-50 to-white"
+      className="container mx-auto px-6 py-10 min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100"
     >
       <h1 className="text-5xl font-extrabold text-blue-700 text-center mb-16 drop-shadow-lg">
         Our Destinations
@@ -75,7 +75,7 @@ function Destination() {
             { title: "Tokyo", image: sampleImage, price: "260" },
             { title: "Bali", image: sampleImage2, price: "150" },
             { title: "Maldives", image: sampleImage3, price: "210" },
-             { title: "Europe", image: sampleImage4, price: "260" },
+            { title: "Europe", image: sampleImage4, price: "260" },
             { title: "Singapore", image: sampleImage5, price: "150" },
             { title: "Dubai", image: sampleImage6, price: "210" },
             { title: "Paris", image: sampleImage7, price: "260" },

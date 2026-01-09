@@ -1,66 +1,55 @@
-import { motion} from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import Services from '../components/Services';
 
 
 function About() {
   const navigate = useNavigate();
 
   return (
-    <motion.div
-      initial={{ x: -100, opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      transition={{ duration: 1 }}
-      className="container mx-auto px-6 py-16 text-center bg-gradient-to-b from-white to-blue-50"
-    >
-      <h1 className="text-5xl font-extrabold text-blue-800 mb-8 leading-tight">
-        About Our Travel Agency
-      </h1>
-      <p className="text-xl text-gray-700 max-w-3xl mx-auto mb-12 leading-relaxed">
-        We offer premium travel packages to the most exotic destinations around the world.
-        Experience unparalleled service and unforgettable journeys designed just for you.
-        Our team ensures that every trip becomes a cherished memory.
-      </p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-20 px-4">
+      <motion.div
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="container mx-auto max-w-6xl text-center"
+      >
+        <div className="mb-16">
+          <h1 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600 mb-6 drop-shadow-sm">
+            About TravelPro
+          </h1>
+          <div className="w-24 h-2 bg-blue-500 mx-auto rounded-full mb-8"></div>
+          <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed font-light">
+            Curating unforgettable journeys since 2010. We don't just book trips; we craft experiences that stay with you forever.
+          </p>
+        </div>
 
-      <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mt-12">
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="p-6 bg-white rounded-lg shadow-lg"
-        >
-          <h3 className="text-2xl font-bold text-blue-600 mb-4">Expert Guides</h3>
-          <p className="text-gray-600">Professional guides with deep local knowledge and years of experience.</p>
-        </motion.div>
+        <Services />
 
         <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="p-6 bg-white rounded-lg shadow-lg"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-12 rounded-3xl shadow-2xl relative overflow-hidden"
         >
-          <h3 className="text-2xl font-bold text-blue-600 mb-4">Custom Packages</h3>
-          <p className="text-gray-600">Tailored travel experiences designed to match your preferences and style.</p>
+          <div className="relative z-10">
+            <h2 className="text-4xl font-bold mb-6">Ready to Start Your Adventure?</h2>
+            <p className="mb-8 text-xl text-blue-100">Let's turn your travel dreams into reality today.</p>
+            <button
+              onClick={() => navigate('/contact')}
+              className="bg-white text-blue-700 px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-blue-50 hover:scale-105 transition-all duration-300">
+              Contact Us Now
+            </button>
+          </div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20"></div>
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-10 -mb-10"></div>
         </motion.div>
 
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="p-6 bg-white rounded-lg shadow-lg"
-        >
-          <h3 className="text-2xl font-bold text-blue-600 mb-4">24/7 Support</h3>
-          <p className="text-gray-600">Round-the-clock assistance ensuring a smooth and worry-free journey.</p>
-        </motion.div>
-      </div>
+      </motion.div>
+    </div>
 
-      <div className="mt-16 bg-blue-700 text-white p-8 rounded-xl">
-        <h2 className="text-3xl font-bold mb-4">Ready to Start Your Adventure?</h2>
-        <p className="mb-6 text-lg">Contact us today and let's plan your next unforgettable journey together.</p>
-        <button 
-          onClick={() => navigate('/contact')}
-          className="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:bg-blue-50 transition-colors">
-          Contact Us
-        </button>
-      </div>
-   
-    </motion.div>
-   
   );
-  
+
 }
 
 export default About;
